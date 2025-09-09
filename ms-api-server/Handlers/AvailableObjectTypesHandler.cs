@@ -56,9 +56,9 @@ namespace D365MetadataService.Handlers
                 
                 // Get all types that start with "Ax" and are public classes
                 var axTypes = metadataAssembly.GetTypes()
-                    .Where(type => 
-                        type.IsClass && 
-                        type.IsPublic && 
+                    .Where(type =>
+                        type.IsClass &&
+                        type.IsPublic &&
                         type.Name.StartsWith("Ax") &&
                         !type.IsAbstract &&
                         // Filter out internal/helper types
@@ -69,6 +69,7 @@ namespace D365MetadataService.Handlers
                         // Only include types that appear to be creatable objects
                         HasDefaultConstructor(type))
                     .Select(type => type.Name)
+                    .Distinct()
                     .OrderBy(name => name)
                     .ToList();
 
